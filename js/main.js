@@ -1,4 +1,4 @@
-// Renders both pages from content/*.json, which the CMS at /admin edits.
+// Renders the pages from content/*.json, which the CMS at /admin edits.
 
 // The CMS stores image paths as "/images/x.jpg". Strip the leading slash so
 // they resolve relative to the page, which also works when the site is served
@@ -66,7 +66,7 @@ function renderFeatured(site) {
 }
 
 // Size the headline image so it and its caption fill the first screen, with
-// About below. The header and caption are measured, so it adapts to them
+// Contact below. The header and caption are measured, so it adapts to them
 // wrapping at any width.
 function fitToWindow(section) {
   const img = section.querySelector("img");
@@ -81,6 +81,17 @@ function fitToWindow(section) {
   fit();
   img.addEventListener("load", fit);
   window.addEventListener("resize", fit);
+}
+
+// About page: a photo of the artist, or a placeholder until one is uploaded.
+function renderPortrait(site) {
+  const box = document.querySelector(".portrait");
+  if (!box) return;
+  box.replaceChildren(
+    site.portrait
+      ? el("img", { src: asset(site.portrait), alt: site.name })
+      : el("div", { className: "portrait-empty", textContent: "Photo to come" })
+  );
 }
 
 function renderGallery(works, name) {
@@ -212,21 +223,8 @@ Promise.all([loadJSON("content/site.json"), loadJSON("content/artworks.json")])
     const published = works.filter((w) => w.published !== false);
     renderSite(site);
     renderFeatured(site);
+    renderPortrait(site);
     renderGallery(published, site.name);
-    // Content is rendered after the page loads, so the browser's own jump to
-    // #about (e.g. from the portfolio page) lands too early. Redo it once the
-    // images have loaded and the layout has settled.
-    const jump = () => location.hash && document.querySelector(location.hash)?.scrollIntoView({ behavior: "instant" });
-    const images = [...document.querySelectorAll("main img")].map(
-      (img) =>
-        img.complete ||
-        new Promise((done) => {
-          img.addEventListener("load", done, { once: true });
-          img.addEventListener("error", done, { once: true });
-        })
-    );
-    jump();
-    Promise.all(images).then(jump);
   })
   .catch((err) => {
     console.error(err);

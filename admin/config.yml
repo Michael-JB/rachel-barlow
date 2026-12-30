@@ -53,5 +53,6 @@ collections:
           - { name: headline_image, label: Home page image, widget: image }
           - { name: headline_caption, label: Home page image caption, widget: string, required: false }
           - { name: about, label: About, widget: text }
+          - { name: portrait, label: Photo of you, widget: image, required: false, hint: 'Shown beside the About text' }
           - { name: email, label: Email, widget: string, required: false }
           - { name: instagram, label: Instagram handle, widget: string, required: false, hint: 'Without the @' }
