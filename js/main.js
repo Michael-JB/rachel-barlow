@@ -62,25 +62,19 @@ function renderFeatured(site) {
       el("span", { className: "caption-meta", textContent: site.headline_caption })
     )
   );
-  fitToWindow(section);
+  trackHeader();
+  const onScroll = () => document.documentElement.classList.toggle("scrolled", window.scrollY > 20);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 }
 
-// Size the headline image so it and its caption fill the first screen, with
-// Contact below. The header and caption are measured, so it adapts to them
-// wrapping at any width.
-function fitToWindow(section) {
-  const img = section.querySelector("img");
+// The image and header fill the first screen, so the header's height is needed.
+// It is measured because the header can wrap.
+function trackHeader() {
   const header = document.querySelector(".site-header");
-  const fit = () => {
-    // Run twice: the caption can rewrap once the image width changes.
-    for (let i = 0; i < 2; i++) {
-      const rest = header.offsetHeight + section.offsetHeight - img.offsetHeight + 24;
-      img.style.maxHeight = `${Math.max(window.innerHeight - rest, 120)}px`;
-    }
-  };
-  fit();
-  img.addEventListener("load", fit);
-  window.addEventListener("resize", fit);
+  new ResizeObserver(() =>
+    document.documentElement.style.setProperty("--header", `${header.offsetHeight}px`)
+  ).observe(header);
 }
 
 // About page: a photo of the artist, or a placeholder until one is uploaded.

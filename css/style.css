@@ -255,28 +255,30 @@ main { flex: 1; padding: 0 var(--gutter); }
 
 /* Home: headline work */
 
+/* At least the first screen, so what follows starts below it. */
 .featured {
+  display: grid;
+  align-content: center;
   width: fit-content;
   max-width: 100%;
+  min-height: calc(100svh - var(--header, 5rem));
   margin: 0 auto;
   padding-top: 0.5rem;
 }
 
 .featured img {
   width: auto;
-  max-height: calc(100dvh - 14rem);
+  max-height: calc(100svh - var(--header, 5rem) - 2rem);
 }
 
 .featured-caption {
   /* Match the image's width instead of widening the container. */
   width: 0;
   min-width: 100%;
-  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  /* Hidden until the page is scrolled, so the image is first seen alone. */
+  opacity: 0;
+  transition: opacity 0.4s;
 }
 
-/* On very short screens (landscape phones) let the caption run wider than the
-   image, otherwise it wraps onto several lines and squeezes the image. */
-@media (max-height: 500px) {
-  .featured-caption { width: auto; }
-}
-
+.scrolled .featured-caption { opacity: 1; }
