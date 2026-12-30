@@ -52,7 +52,11 @@ collections:
                   - { name: image, label: Image, widget: image, hint: 'Crop the photo to the edges of the canvas before uploading' }
                   - { name: year, label: Year, widget: string, hint: 'e.g. 2026, or 2025–26 for work spanning years' }
                   - { name: medium, label: Medium, widget: string, required: false, hint: 'e.g. Oil on canvas' }
-                  - { name: dimensions, label: Dimensions, widget: string, required: false, hint: 'e.g. 40 × 50 cm' }
+                  - name: dimensions
+                    label: Dimensions
+                    widget: string
+                    hint: 'Height × width, e.g. 40 × 50 cm. Sets how large the painting appears.'
+                    pattern: ['^\d+(\.\d+)?\s*[×x]\s*\d+(\.\d+)?\s*cm$', 'Write it as height × width, e.g. 40 × 50 cm']
                   - { name: headline, label: Headline image, widget: boolean, default: false, required: false, hint: 'Show this one for the series on the portfolio page. If none is chosen, the first is used.' }
                   - { name: published, label: Show on website, widget: boolean, default: true, hint: 'Turn off to keep this as a draft' }
 

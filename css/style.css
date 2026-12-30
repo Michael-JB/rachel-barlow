@@ -119,6 +119,7 @@ ul.grid { margin-top: 3rem; }
 
 .panel { display: grid; place-items: center; aspect-ratio: 1 / 1.12; background: #ebebeb; }
 
+/* The width is replaced by JS when the work's dimensions are known. */
 .panel img { width: 70%; box-shadow: 0 1px 2px #0003, 0 6px 18px #0000001f; transition: opacity 0.2s; }
 
 .grid button:hover img, .series-card:hover img { opacity: 0.88; }
