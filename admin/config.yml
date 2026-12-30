@@ -26,24 +26,35 @@ collections:
   - name: content
     label: Website
     files:
-      - name: artworks
-        label: Artworks
-        file: content/artworks.json
+      - name: series
+        label: Series & artworks
+        file: content/series.json
         fields:
-          - name: artworks
-            label: Artworks
-            label_singular: Artwork
+          - name: series
+            label: Series
+            label_singular: Series
             widget: list
             root: true
-            summary: '{{title}} ({{year}})'
-            thumbnail: image
+            collapsed: true
+            summary: '{{title}}'
             fields:
-              - { name: title, label: Title, widget: string }
-              - { name: image, label: Image, widget: image, hint: 'Crop the photo to the edges of the canvas before uploading' }
-              - { name: year, label: Year, widget: string, hint: 'e.g. 2026, or 2025–26 for work spanning years' }
-              - { name: medium, label: Medium, widget: string, required: false, hint: 'e.g. Oil on canvas' }
-              - { name: dimensions, label: Dimensions, widget: string, required: false, hint: 'e.g. 40 × 50 cm' }
-              - { name: published, label: Show on website, widget: boolean, default: true, hint: 'Turn off to keep this as a draft' }
+              - { name: title, label: Series title, widget: string }
+              - { name: text, label: Introduction, widget: text, required: false }
+              - name: artworks
+                label: Artworks
+                label_singular: Artwork
+                widget: list
+                collapsed: true
+                summary: '{{title}} ({{year}})'
+                thumbnail: image
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: image, label: Image, widget: image, hint: 'Crop the photo to the edges of the canvas before uploading' }
+                  - { name: year, label: Year, widget: string, hint: 'e.g. 2026, or 2025–26 for work spanning years' }
+                  - { name: medium, label: Medium, widget: string, required: false, hint: 'e.g. Oil on canvas' }
+                  - { name: dimensions, label: Dimensions, widget: string, required: false, hint: 'e.g. 40 × 50 cm' }
+                  - { name: headline, label: Headline image, widget: boolean, default: false, required: false, hint: 'Show this one for the series on the portfolio page. If none is chosen, the first is used.' }
+                  - { name: published, label: Show on website, widget: boolean, default: true, hint: 'Turn off to keep this as a draft' }
 
       - name: site
         label: Home, about & contact

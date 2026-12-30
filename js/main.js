@@ -88,24 +88,77 @@ function renderPortrait(site) {
   );
 }
 
-function renderGallery(works, name) {
-  const gallery = document.querySelector(".gallery");
-  if (!gallery) return;
+const slug = (title) =>
+  title.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+
+// "2025–26" from the years of the works.
+function years(works) {
+  const all = works.flatMap(({ year }) => {
+    const found = String(year || "").match(/\d+/g) || [];
+    return found.map((y) => (y.length === 2 ? found[0].slice(0, 2) + y : y));
+  });
+  const [first, last] = [all.sort()[0], all.at(-1)];
+  return first === last ? first || "" : `${first}–${last.slice(0, 2) === first.slice(0, 2) ? last.slice(2) : last}`;
+}
+
+// Portfolio page: all series, or a single one at portfolio#its-name.
+function renderPortfolio(series, name) {
+  const root = document.querySelector(".portfolio");
+  if (!root) return;
   const lightbox = createLightbox(name);
-  gallery.replaceChildren(
-    ...works.map((work, i) =>
+
+  const panel = (work, props) =>
+    el("span", { className: "panel" }, el("img", { src: asset(work.image), ...props }));
+
+  const overview = el(
+    "div",
+    { className: "grid" },
+    ...series.map((s) =>
       el(
-        "li",
-        {},
-        el(
-          "button",
-          { type: "button", onclick: () => lightbox.open(works, i) },
-          el("img", { src: asset(work.image), alt: work.title, loading: i < 3 ? "eager" : "lazy" }),
-          el("span", { className: "caption" }, ...caption(work))
-        )
+        "a",
+        { className: "series-card", href: `#${slug(s.title)}` },
+        panel(s.artworks.find((w) => w.headline) || s.artworks[0], { alt: "" }),
+        el("h2", { textContent: s.title }),
+        el("span", { className: "caption-meta", textContent: years(s.artworks) }),
+        el("span", { className: "series-link", textContent: "View series" })
       )
     )
   );
+
+  const page = (s) =>
+    el(
+      "div",
+      {},
+      el("a", { className: "back", href: "#", textContent: "← All series" }),
+      el("h1", { textContent: s.title }),
+      el("p", { className: "caption-meta", textContent: years(s.artworks) }),
+      s.text && el("p", { className: "series-text", textContent: s.text }),
+      el(
+        "ul",
+        { className: "grid" },
+        ...s.artworks.map((work, i) =>
+          el(
+            "li",
+            {},
+            el(
+              "button",
+              { type: "button", onclick: () => lightbox.open(s.artworks, i) },
+              panel(work, { alt: work.title, loading: i < 3 ? "eager" : "lazy" }),
+              el("span", { className: "caption" }, ...caption(work))
+            )
+          )
+        )
+      )
+    );
+
+  const show = () => {
+    const current = series.find((s) => `#${slug(s.title)}` === decodeURIComponent(location.hash));
+    root.replaceChildren(current ? page(current) : overview);
+    document.title = [name, current?.title || "Portfolio"].join(" · ");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+  window.addEventListener("hashchange", show);
+  show();
 }
 
 function createLightbox(name) {
@@ -212,13 +265,15 @@ function createLightbox(name) {
   };
 }
 
-Promise.all([loadJSON("content/site.json"), loadJSON("content/artworks.json")])
-  .then(([site, works]) => {
-    const published = works.filter((w) => w.published !== false);
+Promise.all([loadJSON("content/site.json"), loadJSON("content/series.json")])
+  .then(([site, series]) => {
+    const published = series
+      .map((s) => ({ ...s, artworks: (s.artworks || []).filter((w) => w.published !== false) }))
+      .filter((s) => s.artworks.length);
     renderSite(site);
     renderFeatured(site);
     renderPortrait(site);
-    renderGallery(published, site.name);
+    renderPortfolio(published, site.name);
   })
   .catch((err) => {
     console.error(err);
