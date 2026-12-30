@@ -232,15 +232,23 @@ ul.grid { margin-top: 3rem; }
   position: relative;
 }
 
+.lightbox-wall {
+  --wall: clamp(1rem, 3vw, 2.5rem);
+  max-width: 100%;
+  padding: var(--wall);
+  background: #ebebeb;
+}
+
 .lightbox img {
-  max-height: calc(100dvh - 11.5rem);
+  max-height: calc(100dvh - 11.5rem - 2 * var(--wall));
   width: auto;
   object-fit: contain;
+  box-shadow: 0 1px 2px #0003, 0 6px 18px #0000001f;
 }
 
 /* The outgoing image and caption during a crossfade, placed by JS beneath
    the incoming ones. */
-.lightbox img, .lightbox figcaption { position: relative; z-index: 1; }
+.lightbox-wall, .lightbox figcaption { position: relative; z-index: 1; }
 .lightbox .lightbox-fading { position: absolute; z-index: 0; pointer-events: none; }
 
 .lightbox figcaption { padding: 0 1rem; text-align: center; font-size: 0.9rem; }
@@ -265,7 +273,7 @@ ul.grid { margin-top: 3rem; }
 @media (max-width: 559px) {
   .lightbox[open] { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; }
   .lightbox figure { grid-column: 1 / -1; grid-row: 1; padding: 3rem 16px 0.5rem; }
-  .lightbox img { max-height: calc(100dvh - 15.5rem); }
+  .lightbox img { max-height: calc(100dvh - 15.5rem - 2 * var(--wall)); }
   .lightbox-prev, .lightbox-next { grid-row: 2; height: auto; padding: 0.5rem 0 1.25rem; }
 }
 

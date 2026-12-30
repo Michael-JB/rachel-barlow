@@ -178,7 +178,8 @@ function renderPortfolio(series, name) {
 
 function createLightbox(name) {
   const dialog = document.querySelector(".lightbox");
-  const img = dialog.querySelector("img");
+  const wall = dialog.querySelector(".lightbox-wall");
+  const img = wall.querySelector("img");
   const figure = dialog.querySelector("figure");
   const figcaption = dialog.querySelector("figcaption");
   const fade = { duration: 350, easing: "ease" };
@@ -207,7 +208,7 @@ function createLightbox(name) {
     const copy = node.cloneNode(true);
     const r = node.getBoundingClientRect();
     const f = figure.getBoundingClientRect();
-    copy.className = "lightbox-fading";
+    copy.classList.add("lightbox-fading");
     Object.assign(copy.style, {
       left: `${r.left - f.left}px`,
       top: `${r.top - f.top}px`,
@@ -223,15 +224,15 @@ function createLightbox(name) {
     const run = ++latest;
     figure.querySelectorAll(".lightbox-fading").forEach((old) => old.remove());
     if (reduceMotion()) return show();
-    const ghosts = [ghost(img), ghost(figcaption)];
+    const ghosts = [ghost(wall), ghost(figcaption)];
     // Wait until the copy can be drawn, or some browsers show a blank frame.
-    await ghosts[0].decode().catch(() => {});
+    await ghosts[0].querySelector("img").decode().catch(() => {});
     if (run !== latest) return; // A newer step has taken over.
-    img.style.opacity = figcaption.style.opacity = 0;
+    wall.style.opacity = figcaption.style.opacity = 0;
     show();
     await img.decode().catch(() => {});
-    img.style.opacity = figcaption.style.opacity = "";
-    img.animate([{ opacity: 0 }, { opacity: 1 }], fade);
+    wall.style.opacity = figcaption.style.opacity = "";
+    wall.animate([{ opacity: 0 }, { opacity: 1 }], fade);
     figcaption.animate([{ opacity: 0 }, { opacity: 1 }], fade);
     ghosts.forEach((old) =>
       old.animate([{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0 }], { ...fade, fill: "forwards" }).finished.then(
