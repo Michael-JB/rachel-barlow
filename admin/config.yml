@@ -39,7 +39,7 @@ collections:
             thumbnail: image
             fields:
               - { name: title, label: Title, widget: string }
-              - { name: image, label: Image, widget: image }
+              - { name: image, label: Image, widget: image, hint: 'Crop the photo to the edges of the canvas before uploading' }
               - { name: year, label: Year, widget: string, hint: 'e.g. 2026, or 2025–26 for work spanning years' }
               - { name: medium, label: Medium, widget: string, required: false, hint: 'e.g. Oil on canvas' }
               - { name: dimensions, label: Dimensions, widget: string, required: false, hint: 'e.g. 40 × 50 cm' }
