@@ -1,5 +1,7 @@
 {
   "name": "Rachel Barlow",
-  "headline_image": "/images/whats-lost-in-the-dance-installation.webp",
-  "headline_caption": "Installation view, What’s Lost in the Dance, Kutlesa, Switzerland, 2026"
+  "headline": {
+    "image": "/images/whats-lost-in-the-dance-installation.webp",
+    "caption": "Installation view, What’s Lost in the Dance, Kutlesa, Switzerland, 2026"
+  }
 }

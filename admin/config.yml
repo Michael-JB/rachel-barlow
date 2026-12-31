@@ -31,8 +31,12 @@ collections:
         file: content/home.json
         fields:
           - { name: name, label: Name, widget: string }
-          - { name: headline_image, label: Home page image, widget: image }
-          - { name: headline_caption, label: Home page image caption, widget: string, required: false }
+          - name: headline
+            label: Home page image
+            widget: object
+            fields:
+              - { name: image, label: Image, widget: image }
+              - { name: caption, label: Caption, widget: string, required: false }
 
       - name: series
         label: Series & artworks

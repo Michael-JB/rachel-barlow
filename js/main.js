@@ -53,15 +53,15 @@ function renderSite(site) {
 }
 
 // Home page: the headline image set in home.json.
-function renderFeatured(site) {
+function renderFeatured({ name, headline }) {
   const section = document.querySelector(".featured");
-  if (!section || !site.headline_image) return;
+  if (!section || !headline?.image) return;
   section.replaceChildren(
-    el("img", { src: asset(site.headline_image), alt: site.headline_caption || site.name, fetchPriority: "high" }),
+    el("img", { src: asset(headline.image), alt: headline.caption || name, fetchPriority: "high" }),
     el(
       "div",
       { className: "featured-caption" },
-      el("span", { className: "caption-meta", textContent: site.headline_caption })
+      el("span", { className: "caption-meta", textContent: headline.caption })
     )
   );
   trackHeader();
