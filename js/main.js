@@ -52,7 +52,7 @@ function renderSite(site) {
   }
 }
 
-// Home page: the headline image set in site.json.
+// Home page: the headline image set in home.json.
 function renderFeatured(site) {
   const section = document.querySelector(".featured");
   if (!section || !site.headline_image) return;
@@ -280,8 +280,9 @@ function createLightbox(name) {
   };
 }
 
-Promise.all([loadJSON("content/site.json"), loadJSON("content/series.json")])
-  .then(([site, series]) => {
+Promise.all(["home", "about", "series"].map((file) => loadJSON(`content/${file}.json`)))
+  .then(([home, about, series]) => {
+    const site = { ...home, ...about };
     const published = series
       .map((s) => ({ ...s, artworks: (s.artworks || []).filter((w) => w.published !== false) }))
       .filter((s) => s.artworks.length);
