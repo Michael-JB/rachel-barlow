@@ -171,14 +171,6 @@ ul.grid { margin-top: 3rem; }
 .portrait { grid-area: photo; padding-top: clamp(2rem, 5vw, 4rem); }
 .portrait img { width: 100%; }
 
-.portrait-empty {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 5;
-  background: #ebebeb;
-  color: var(--muted);
-}
-
 @media (max-width: 760px) {
   .about { grid-template: "text" "photo" "contact" / minmax(0, 1fr); }
 }

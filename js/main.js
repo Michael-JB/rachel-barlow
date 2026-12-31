@@ -79,15 +79,10 @@ function trackHeader() {
   ).observe(header);
 }
 
-// About page: a photo of the artist, or a placeholder until one is uploaded.
+// About page: a photo of the artist.
 function renderPortrait(site) {
   const box = document.querySelector(".portrait");
-  if (!box) return;
-  box.replaceChildren(
-    site.portrait
-      ? el("img", { src: asset(site.portrait), alt: site.name })
-      : el("div", { className: "portrait-empty", textContent: "Photo to come" })
-  );
+  if (box) box.replaceChildren(el("img", { src: asset(site.portrait), alt: site.name }));
 }
 
 const slug = (title) =>
