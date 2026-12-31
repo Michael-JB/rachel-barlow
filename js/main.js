@@ -11,7 +11,7 @@ const el = (tag, props = {}, ...children) => {
   return node;
 };
 
-const dimensions = ({ height, width }) => `${height} × ${width} cm`;
+const dimensions = ({ background }) => background && `${background.height} × ${background.width} cm`;
 
 const metaLine = (work) =>
   [work.medium, dimensions(work), work.year].filter(Boolean).join(", ");
@@ -109,14 +109,17 @@ function renderPortfolio(series, name) {
   if (!root) return;
   const lightbox = createLightbox(name);
 
-  // Every panel stands for the same width of wall, wide enough for the largest
-  // work, so paintings keep their true relative sizes. 1.12 is the panel's
+  const headline = (s) => s.artworks.find((w) => w.headline) || s.artworks[0];
+
+  // Every grey panel stands for the same width of wall, wide enough for the
+  // largest work, so works keep their true relative sizes. 1.12 is the panel's
   // height over its width, as in the CSS.
-  const sizes = series.flatMap((s) => s.artworks);
+  const sizes = series.flatMap((s) => s.artworks).map((w) => w.background).filter(Boolean);
   const wall = 1.14 * Math.max(...sizes.map(({ height, width }) => Math.max(width, height / 1.12)));
-  const panel = (work, props) => {
-    const img = el("img", { src: asset(work.image), ...props });
-    img.style.width = `${(100 * work.width) / wall}%`;
+  const panel = ({ image, background }, props) => {
+    const img = el("img", { src: asset(image), ...props });
+    if (background) img.style.width = `${(100 * background.width) / wall}%`;
+    else img.className = "panel-fill";
     return el("span", { className: "panel" }, img);
   };
 
@@ -127,7 +130,7 @@ function renderPortfolio(series, name) {
       el(
         "a",
         { className: "series-card", href: `#${slug(s.title)}` },
-        panel(s.artworks.find((w) => w.headline) || s.artworks[0], { alt: "" }),
+        panel(headline(s), { alt: "" }),
         el("h2", { textContent: s.title }),
         el("span", { className: "caption-meta", textContent: years(s.artworks) }),
         el("span", { className: "series-link", textContent: "View series" })
@@ -186,6 +189,7 @@ function createLightbox(name) {
     const work = items[index];
     img.src = asset(work.image);
     img.alt = work.title;
+    wall.classList.toggle("lightbox-bare", !work.background);
     figcaption.replaceChildren(
       ...caption(work),
       el("span", { className: "copyright", textContent: `© ${name}` })
