@@ -11,8 +11,10 @@ const el = (tag, props = {}, ...children) => {
   return node;
 };
 
+const dimensions = ({ height, width }) => `${height} × ${width} cm`;
+
 const metaLine = (work) =>
-  [work.medium, work.dimensions, work.year].filter(Boolean).join(", ");
+  [work.medium, dimensions(work), work.year].filter(Boolean).join(", ");
 
 const caption = (work) => [
   el("span", { className: "caption-title", textContent: work.title }),
@@ -88,12 +90,6 @@ function renderPortrait(site) {
   );
 }
 
-// "120 × 160 cm" (height × width) to numbers, or null if missing.
-const size = (work) => {
-  const [h, w] = (work.dimensions || "").match(/\d+(\.\d+)?/g)?.map(Number) || [];
-  return h && w ? { h, w } : null;
-};
-
 const slug = (title) =>
   title.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
 
@@ -116,12 +112,11 @@ function renderPortfolio(series, name) {
   // Every panel stands for the same width of wall, wide enough for the largest
   // work, so paintings keep their true relative sizes. 1.12 is the panel's
   // height over its width, as in the CSS.
-  const sizes = series.flatMap((s) => s.artworks.map(size)).filter(Boolean);
-  const wall = 1.14 * Math.max(...sizes.map(({ h, w }) => Math.max(w, h / 1.12)));
+  const sizes = series.flatMap((s) => s.artworks);
+  const wall = 1.14 * Math.max(...sizes.map(({ height, width }) => Math.max(width, height / 1.12)));
   const panel = (work, props) => {
     const img = el("img", { src: asset(work.image), ...props });
-    const s = size(work);
-    if (s) img.style.width = `${(100 * s.w) / wall}%`;
+    img.style.width = `${(100 * work.width) / wall}%`;
     return el("span", { className: "panel" }, img);
   };
 
