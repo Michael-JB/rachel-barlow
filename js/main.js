@@ -109,12 +109,12 @@ function renderPortfolio(series, name) {
   if (!root) return;
   const lightbox = createLightbox(name);
 
-  const headline = (s) => s.artworks.find((w) => w.headline) || s.artworks[0];
+  const headline = (s) => (s.image ? s : s.artworks[0]);
 
   // Every grey panel stands for the same width of wall, wide enough for the
   // largest work, so works keep their true relative sizes. 1.12 is the panel's
   // height over its width, as in the CSS.
-  const sizes = series.flatMap((s) => s.artworks).map((w) => w.background).filter(Boolean);
+  const sizes = series.flatMap((s) => [headline(s), ...s.artworks]).map((w) => w.background).filter(Boolean);
   const wall = 1.14 * Math.max(...sizes.map(({ height, width }) => Math.max(width, height / 1.12)));
   const panel = ({ image, background }, props) => {
     const img = el("img", { src: asset(image), ...props });

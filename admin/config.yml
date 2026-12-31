@@ -40,6 +40,15 @@ collections:
             fields:
               - { name: title, label: Series title, widget: string }
               - { name: text, label: Introduction, widget: text, required: false }
+              - { name: image, label: Headline image, widget: image, required: false, hint: 'Shown for the series on the portfolio page. If empty, the first artwork in the series is used.' }
+              - name: background
+                label: Wall background
+                widget: object
+                required: false
+                hint: 'Shows the image on a plain wall, at the right size relative to other artworks. Without it, the image fills the whole space and its edges may be cropped.'
+                fields:
+                  - { name: height, label: Artwork height (cm), widget: number, value_type: float, min: 0.1, step: 0.1 }
+                  - { name: width, label: Artwork width (cm), widget: number, value_type: float, min: 0.1, step: 0.1, hint: 'The real size of the artwork, used to show artworks at the right size relative to each other.' }
               - name: artworks
                 label: Artworks
                 label_singular: Artwork
@@ -60,7 +69,6 @@ collections:
                       - { name: width, label: Artwork width (cm), widget: number, value_type: float, min: 0.1, step: 0.1, hint: 'The real size of the artwork, used to show artworks at the right size relative to each other.' }
                   - { name: year, label: Year, widget: string, hint: 'e.g. 2026, or 2025–26 for work spanning years' }
                   - { name: medium, label: Medium, widget: string, required: false, hint: 'e.g. Oil on canvas' }
-                  - { name: headline, label: Headline image, widget: boolean, default: false, required: false, hint: 'Show this one for the series on the portfolio page. If none is chosen, the first is used.' }
                   - { name: published, label: Show on website, widget: boolean, default: true, hint: 'Turn off to keep this as a draft' }
 
       - name: site

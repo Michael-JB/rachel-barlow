@@ -2,6 +2,11 @@
   {
     "title": "Pleasure, Death, Reality",
     "text": "",
+    "image": "/images/pleasure-death-reality.webp",
+    "background": {
+      "height": 180,
+      "width": 140
+    },
     "artworks": [
       {
         "title": "Pleasure Pleasure Pleasure, Death Death Death, Reality Reality Reality",
@@ -12,8 +17,7 @@
         },
         "year": "2026",
         "medium": "Oil on canvas",
-        "published": true,
-        "headline": false
+        "published": true
       },
       {
         "title": "Pleasure Pleasure, Death Death, Reality Reality",
@@ -24,8 +28,7 @@
         },
         "year": "2026",
         "medium": "Oil on canvas",
-        "published": true,
-        "headline": false
+        "published": true
       },
       {
         "title": "Pleasure, Death, Reality",
@@ -36,14 +39,18 @@
         },
         "year": "2026",
         "medium": "Oil on canvas",
-        "published": true,
-        "headline": true
+        "published": true
       }
     ]
   },
   {
     "title": "What’s Lost in the Dance",
     "text": "",
+    "image": "/images/the-ympe-tre.webp",
+    "background": {
+      "height": 140,
+      "width": 100
+    },
     "artworks": [
       {
         "title": "Unravelling",
@@ -54,8 +61,7 @@
         },
         "year": "2026",
         "medium": "Oil on canvas",
-        "published": true,
-        "headline": false
+        "published": true
       },
       {
         "title": "The Space Between Us",
@@ -66,8 +72,7 @@
         },
         "year": "2025–26",
         "medium": "Oil on canvas",
-        "published": true,
-        "headline": false
+        "published": true
       },
       {
         "title": "The ympe-tre",
@@ -78,14 +83,18 @@
         },
         "year": "2026",
         "medium": "Oil on canvas",
-        "published": true,
-        "headline": true
+        "published": true
       }
     ]
   },
   {
     "title": "Earlier work",
     "text": "",
+    "image": "/images/regrowth.webp",
+    "background": {
+      "height": 180,
+      "width": 160
+    },
     "artworks": [
       {
         "title": "Sprung",
@@ -96,8 +105,7 @@
         },
         "year": "2025",
         "medium": "Oil on canvas",
-        "published": true,
-        "headline": false
+        "published": true
       },
       {
         "title": "The Dancers",
@@ -108,8 +116,7 @@
         },
         "year": "2025",
         "medium": "Oil on canvas",
-        "published": true,
-        "headline": false
+        "published": true
       },
       {
         "title": "Regrowth",
@@ -120,8 +127,7 @@
         },
         "year": "2025",
         "medium": "Oil on canvas",
-        "published": true,
-        "headline": true
+        "published": true
       }
     ]
   }
