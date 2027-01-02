@@ -40,26 +40,15 @@
         "year": "2026",
         "medium": "Oil on canvas",
         "published": true
-      }
-    ]
-  },
-  {
-    "title": "What’s Lost in the Dance",
-    "text": "",
-    "image": "/images/the-ympe-tre.webp",
-    "background": {
-      "height": 140,
-      "width": 100
-    },
-    "artworks": [
+      },
       {
-        "title": "Unravelling",
-        "image": "/images/unravelling.webp",
+        "title": "Sprung",
+        "image": "/images/sprung.webp",
         "background": {
           "height": 120,
-          "width": 100
+          "width": 160
         },
-        "year": "2026",
+        "year": "2025",
         "medium": "Oil on canvas",
         "published": true
       },
@@ -70,18 +59,7 @@
           "height": 160,
           "width": 120
         },
-        "year": "2025–26",
-        "medium": "Oil on canvas",
-        "published": true
-      },
-      {
-        "title": "The ympe-tre",
-        "image": "/images/the-ympe-tre.webp",
-        "background": {
-          "height": 140,
-          "width": 100
-        },
-        "year": "2026",
+        "year": "2025-6",
         "medium": "Oil on canvas",
         "published": true
       }
