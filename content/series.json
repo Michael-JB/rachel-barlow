@@ -68,41 +68,16 @@
   {
     "title": "Earlier work",
     "text": "",
-    "image": "/images/regrowth.webp",
+    "image": "",
     "background": {
       "height": 180,
       "width": 160
     },
     "artworks": [
       {
-        "title": "Sprung",
-        "image": "/images/sprung.webp",
-        "background": {
-          "height": 120,
-          "width": 160
-        },
-        "year": "2025",
-        "medium": "Oil on canvas",
-        "published": true
-      },
-      {
-        "title": "The Dancers",
-        "image": "/images/the-dancers.webp",
-        "background": {
-          "height": 44,
-          "width": 40
-        },
-        "year": "2025",
-        "medium": "Oil on canvas",
-        "published": true
-      },
-      {
-        "title": "Regrowth",
-        "image": "/images/regrowth.webp",
-        "background": {
-          "height": 180,
-          "width": 160
-        },
+        "title": "Kyzl-Chin: The Satanic Hill",
+        "image": "/images/rachelb3.webp",
+        "background": null,
         "year": "2025",
         "medium": "Oil on canvas",
         "published": true
